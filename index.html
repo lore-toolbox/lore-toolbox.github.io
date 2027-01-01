@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lore Toolbox: build a world, then play in it</title>
+  <title>Lore Toolbox</title>
   <meta name="description" content="Free tools to write lorebooks and characters for JanitorAI and SillyTavern, and to share them.">
-  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://lore-toolbox.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lore-toolbox.github.io/">
@@ -15,46 +14,172 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
-  <link rel="apple-touch-icon" href="/images/icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Lore Toolbox</h1>
-      <p>Build a world, give it characters, and play in it. Free tools for JanitorAI and SillyTavern.</p>
-      <p class="links"><a class="main" href="demo/">Try the demo</a> <a href="guide/">Read the guide</a></p>
+<div class="brand">
+  <div class="in">
+    <nav aria-label="Lore Toolbox">
+      <a class="name" href="https://lore-toolbox.github.io/"><img src="images/icon.svg" width="34" height="34" alt="">Lore Toolbox</a>
+      <a href="https://lore-toolbox.github.io/guide/">Guide</a>
+      <a href="https://lore-toolbox.github.io/lore-builder/download.html">Download</a>
+      <a class="code" href="https://github.com/lore-toolbox">GitHub</a>
+    </nav>
+  </div>
+</div>
+<nav class="jump" aria-label="On this page">
+  <div class="in"><a href="#lore-builder">Lore Builder</a> <a href="#lore-library">Lore Library</a> <a href="#lore-gallery">Lore Gallery</a></div>
+</nav>
+<header class="top">
+  <div class="in">
+    <div class="hero">
+      <div>
+        <h1>Build a world, then play in it</h1>
+        <p class="lead">Free tools to write lorebooks and characters for SillyTavern and JanitorAI, and to share them.</p>
+        <p class="links"><a class="button" href="https://lore-toolbox.github.io/demo/">Try it in your browser</a> <a href="https://lore-toolbox.github.io/lore-builder/download.html">Download</a></p>
+      </div>
+      <div class="map" id="map">
+        <div class="sheet"><img src="images/saltmere.jpg" width="1200" height="800" alt="Map of Saltmere, a foggy island with a harbor, an inn and a lighthouse"></div>
+      </div>
     </div>
-  </header>
-  <main>
-    <section>
-      <a href="demo/" tabindex="-1" aria-hidden="true"><img src="images/lore-builder.jpg" width="1360" height="865" alt=""></a>
+    <div class="chat">
       <div>
-        <h2>Lore Builder</h2>
-        <p>Write your lorebook as a tree of cards: a town contains its harbor, the harbor its inn. A simulator shows which cards a message brings, before you play. It runs on your own computer, with no account.</p>
-        <p class="links"><a class="main" href="demo/">Try it in your browser</a> <a href="https://github.com/lore-toolbox/lore-builder/releases/latest">Download</a> <a href="guide/">Guide</a> <a href="https://github.com/lore-toolbox/lore-builder">Code</a></p>
+        <h2>Say something in the chat</h2>
+        <div class="says" id="says"></div>
       </div>
-    </section>
-    <section>
-      <a href="https://github.com/lore-toolbox/lore-gallery" tabindex="-1" aria-hidden="true"><img src="images/lore-gallery.jpg" width="1360" height="846" alt="" loading="lazy"></a>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="lore-builder">
+    <div class="in builder">
       <div>
-        <h2>Lore Gallery</h2>
-        <p>An extension for SillyTavern. Browse characters with the worlds they live in, install them in one click, and get their updates without losing your chats.</p>
-        <p class="links"><a class="main" href="https://github.com/lore-toolbox/lore-gallery#install">Install it</a> <a href="https://github.com/lore-toolbox/lore-gallery">Code</a></p>
+        <h2>Lore Builder writes the world</h2>
+        <p class="lead">A lorebook is usually one long list. Here it is a tree: the island holds its harbor, the harbor holds its inn, and each one is a card you open and write. Type a message, and the simulator shows which cards the AI would get.</p>
+        <p class="links"><a class="button" href="https://lore-toolbox.github.io/demo/">Open the demo</a> <a href="https://lore-toolbox.github.io/lore-builder/download.html">Download</a> <a href="https://lore-toolbox.github.io/guide/">Read the guide</a></p>
       </div>
-    </section>
-    <section>
-      <a href="https://github.com/lore-toolbox/lore-library" tabindex="-1" aria-hidden="true"><img src="images/library.jpg" width="1360" height="864" alt="" loading="lazy"></a>
+      <a href="https://lore-toolbox.github.io/demo/" tabindex="-1" aria-hidden="true"><img class="shot" src="images/lore-builder.jpg" width="1770" height="1140" alt="" loading="lazy"></a>
+      <dl class="facts">
+        <div><dt>It stays on your computer</dt><dd>No account, and nothing is sent anywhere unless you ask. Your worlds are folders of simple text files. For Windows, Mac and Linux.</dd></div>
+        <div><dt>Bring what you have</dt><dd>A lorebook from JanitorAI or SillyTavern, or your notes from Obsidian.</dd></div>
+        <div><dt>Things can happen</dt><dd>A storm, or a stranger at the door. You choose how likely it is, and how long it lasts.</dd></div>
+        <div><dt>AI only if you want it</dt><dd>It can draft a card, or find what your world should remember from a chat. You accept or refuse.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band library" id="lore-library">
+    <div class="in">
+      <div class="head">
+        <h2>Lore Library has people for you to meet</h2>
+        <p class="lead">It is our free collection of characters, ready to play. Each one is a single image, with its whole world inside: the places, the neighbors, the secrets.</p>
+        <p class="links"><a class="button" href="https://github.com/lore-toolbox/lore-library">Open Lore Library</a></p>
+      </div>
+      <ul class="people" id="people" tabindex="0" aria-label="The characters of Lore Library"></ul>
+      <dl class="facts">
+        <div><dt>Play it, or look inside</dt><dd>Import the image in SillyTavern and start a chat. Or open it in Lore Builder, to see how its world is made and change what you like. That is also the way to JanitorAI.</dd></div>
+        <div><dt>For all audiences</dt><dd>Every character is checked by hand before it joins the library.</dd></div>
+        <div><dt>Make a library of your own</dt><dd>Your characters stay in a folder on your computer. No account needed, and nothing leaves it unless you say so. Want a backup or a gallery to share? Put it on GitHub, private or public. <a href="https://lore-toolbox.github.io/lore-builder/library.html">See how</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band gallery" id="lore-gallery">
+    <div class="in">
+      <div class="screens"><img src="images/lore-gallery.jpg" width="1366" height="850" alt="Lore Gallery in SillyTavern, with the world of Brackenhold and its two characters" loading="lazy"><img class="phone" src="images/lore-gallery-phone.jpg" width="390" height="844" alt="The page of Hobb Grindle in Lore Gallery, on a phone" loading="lazy"></div>
       <div>
-        <h2>The official library</h2>
-        <p>Characters that are ready to play, each with its world: Saltmere, a foggy island with a lighthouse, and Brackenhold, a town that keeps its dragon asleep. Each one is a PNG that you can import.</p>
-        <p class="links"><a class="main" href="https://github.com/lore-toolbox/lore-library">Look around</a> <a href="https://lore-toolbox.github.io/lore-builder/library.html">Make your own library</a></p>
+        <h2>Lore Gallery brings them to SillyTavern</h2>
+        <p class="lead">Browse characters with the worlds they live in, and install them in one click. When the author improves one, you get the update and keep your chats. It works with Lore Library, with any public one on GitHub or GitLab, and with a folder on your own computer.</p>
+        <p class="links"><a class="button" href="https://github.com/lore-toolbox/lore-gallery#install">Install it</a> <a href="https://github.com/lore-toolbox/lore-gallery">See the code</a></p>
       </div>
-    </section>
-  </main>
-  <footer>
-    <p>A question or an idea? <a href="https://github.com/lore-toolbox/lore-builder/issues">Tell us</a>. These tools are free and unofficial, not affiliated with JanitorAI or SillyTavern.</p>
-  </footer>
+    </div>
+  </section>
+
+  <section class="band" id="start">
+    <div class="in">
+      <h2>Where do you play?</h2>
+      <div class="ways">
+        <div>
+          <h3>In SillyTavern</h3>
+          <ol>
+            <li>Install <a href="https://github.com/lore-toolbox/lore-gallery#install">Lore Gallery</a>, and pick a character to meet.</li>
+            <li>To write your own, get <a href="https://lore-toolbox.github.io/lore-builder/download.html">Lore Builder</a>.</li>
+            <li>Export your character as an image, and <a href="https://lore-toolbox.github.io/lore-builder/sillytavern.html">import it in SillyTavern</a>. Its lorebook is inside.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>On JanitorAI</h3>
+          <ol>
+            <li>Get <a href="https://lore-toolbox.github.io/lore-builder/download.html">Lore Builder</a>, and bring your lorebook or start a new one.</li>
+            <li>Write your world, and try messages in the simulator.</li>
+            <li>It gives you the character, then the lorebook, and tells you <a href="https://lore-toolbox.github.io/lore-builder/janitorai.html">where each one goes</a>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <p>A question or an idea? <a href="https://github.com/lore-toolbox/lore-builder/issues">Tell us</a>.</p>
+    <p>Free and unofficial. Not affiliated with JanitorAI or SillyTavern.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const DEMO = "https://lore-toolbox.github.io/demo/?demo=saltmere&card=", LIBRARY = "https://github.com/lore-toolbox/lore-library/tree/main/";
+  // The real cards of Saltmere, from the demo of Lore Builder. x and y are their place on the map, in %.
+  const CARDS = {
+    odile: { name: "Odile Marsh", where: "Character", file: "characters/odile-marsh.md", x: 56.5, y: 15, face: 1, keys: ["Odile", "lighthouse keeper"], text: "Odile Marsh, 61, keeps the Saltmere lighthouse. Dry-humored and stubborn, she logs every passing ship by hand and distrusts the new automatic lamp." },
+    cliff: { name: "Cliff-top", where: "Saltmere", file: "locations/cliff-top.md", x: 57, y: 38, keys: ["cliff", "lighthouse"], text: "A windswept plateau reached by 212 uneven steps. Few people live here, and everyone can see who is climbing." },
+    bell: { name: "The Drowned Bell", where: "Saltmere › Harbor", file: "locations/harbor/drowned-bell.md", x: 34, y: 56, keys: ["Drowned Bell", "inn", "eel pie"], text: "Saltmere's only inn: six rooms, a low ceiling and a bronze bell recovered from a wreck. The innkeeper rings it when someone lies too loudly. Eel pie is served on Thursdays only, and arguing about this is a local pastime." },
+    harbor: { name: "Harbor", where: "Saltmere", file: "locations/harbor.md", x: 46, y: 71, keys: ["harbor", "quay", "docks"], text: "A crescent of tarred wooden quays under the cliff, smelling of kelp and lamp oil. The ferry leaves at dawn and at dusk." },
+    bram: { name: "Bram Tillery", where: "Character", file: "characters/bram-tillery.md", x: 54.5, y: 88, face: 1, keys: ["Bram", "ferryman"], text: "Bram Tillery, 34, pilots the only ferry between Saltmere and the mainland. Cheerful, talkative and always slightly late, he knows everyone's parcels and most of their secrets." },
+    guild: { name: "Ferry Guild", where: "Faction", file: "factions/ferry-guild.md", x: 63, y: 69, keys: ["Ferry Guild", "guild"], text: "The Ferry Guild has run the crossing for two centuries. It settles its quarrels by vote on the first foggy night of the month. Members swear never to say what they carry." },
+    ines: { name: "Ines Corran", where: "Ferry Guild", file: "factions/ferry-guild/ines-corran.md", x: 75, y: 82, face: 1, keys: ["Ines", "bookkeeper"], text: "Ines Corran, 48, keeps the books of the Ferry Guild. Precise and soft-spoken, she can recite every cargo of the last ten years, and is bribed only with good tea." },
+  };
+  // What the simulator of Lore Builder answers to each message.
+  const SAYS = [
+    { text: "I climb to the *lighthouse* and ask *Odile* for a room.", cards: ["odile", "cliff"] },
+    { text: "Is there still a table at the *inn*, or is the *eel pie* gone?", cards: ["bell"] },
+    { text: "I ask the *bookkeeper* what the *guild* is hiding.", cards: ["ines", "guild"] },
+    { text: "I run down the *quay*, hoping *Bram* is late again.", cards: ["bram", "harbor"], chance: "And 15 times out of 100, a boat that nobody knows is tied up at the quay. You write that card too." },
+  ];
+  const PEOPLE = [
+    ["Odile Marsh", "Saltmere", "You missed the last ferry, and knock at her lighthouse on a foggy evening."],
+    ["Sella Quickthorn", "Brackenhold", "You hired a guide to cross the Old Wood. She meets you at the north gate, at dawn."],
+    ["Bram Tillery", "Saltmere", "You take the evening ferry to the island, and you are the only passenger."],
+    ["Hobb Grindle", "Brackenhold", "Your first night in the Dragon Watch, right above the sleeping dragon."],
+    ["Ines Corran", "Saltmere", "You come to her office at closing time, about a parcel that never arrived."],
+  ];
+  const $ = (id) => document.getElementById(id), words = (text) => text.replace(/\*(.+?)\*/g, "<mark>$1</mark>");
+  const pin = '<svg viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52C9 35 3 28 3 20a19 19 0 0 1 38 0c0 8-6 15-19 32z" fill="#d5573b" stroke="#f7eed8" stroke-width="3"/><circle cx="22" cy="20" r="7" fill="#f7eed8"/></svg>';
+
+  $("map").insertAdjacentHTML("beforeend", Object.entries(CARDS).map(([id, c]) => `<button class="spot${c.face ? " face" : ""}" data-id="${id}" style="left:${c.x}%;top:${c.y}%" aria-label="${c.name}" title="${c.name}">${c.face ? `<img src="images/${id}-face.jpg" width="120" height="120" alt="">` : pin}</button>`).join(""));
+  $("says").innerHTML = SAYS.map((s, i) => `<button data-i="${i}">${words(s.text)}</button>`).join("");
+  $("people").innerHTML = PEOPLE.map(([name, world, text]) => `<li><a href="${LIBRARY}${world}#${name.toLowerCase().replace(" ", "-")}"><img src="images/${name.split(" ")[0].toLowerCase()}.jpg" width="480" height="720" alt="" loading="lazy"><h3>${name}</h3><small>${world}</small><p>${text}</p></a></li>`).join("");
+
+  const show = (ids, said) => {
+    const heard = said ? [...said.text.matchAll(/\*(.+?)\*/g)].map((m) => m[1]) : [];
+    for (const spot of document.querySelectorAll(".spot")) spot.classList.toggle("on", ids.includes(spot.dataset.id));
+    for (const button of $("says").children) button.setAttribute("aria-pressed", SAYS[button.dataset.i] === said);
+    $("cards").innerHTML = ids.map((id) => { const c = CARDS[id]; return `<article class="card"><span class="where">${c.where}</span><h3>${c.name}</h3><p>${c.text}</p><p class="keys">Comes up with ${c.keys.map((k) => `<span${heard.includes(k) ? ' class="hit"' : ""}>${k}</span>`).join(" ")}</p><a href="${DEMO}${c.file}">Open this card in the demo</a></article>`; }).join("") + (said?.chance ? `<p class="chance">${said.chance}</p>` : "");
+  };
+  $("says").onclick = (event) => { const button = event.target.closest("button"); if (button) { const said = SAYS[button.dataset.i]; show(said.cards, said); } };
+  $("map").onclick = (event) => { const spot = event.target.closest(".spot"); if (spot) show([spot.dataset.id]); };
+  show(SAYS[0].cards, SAYS[0]);
+
+  // The menu says in which part of the page you are.
+  const jump = [...document.querySelectorAll(".jump a")];
+  const watch = new IntersectionObserver((parts) => { for (const part of parts) jump.find((a) => a.hash === "#" + part.target.id).classList.toggle("here", part.isIntersecting); }, { rootMargin: "-45% 0px -54% 0px" });
+  for (const a of jump) watch.observe(document.querySelector(a.hash));
+}
+</script>
 </body>
 </html>
